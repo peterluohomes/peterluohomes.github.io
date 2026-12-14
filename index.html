@@ -897,12 +897,37 @@
     color: var(--navy);
   }
 
+  /* ── HOME SEARCH ─────────────────────────────────── */
+  .search { background: var(--cream); padding-top: 90px; padding-bottom: 90px; }
+  .search .section-body { max-width: 640px; margin-bottom: 40px; }
+  .search-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+  .search-card { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--cream-dark);
+    border-top: 3px solid var(--gold); padding: 22px 20px 20px; transition: transform .2s, box-shadow .2s; }
+  .search-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(13,31,60,.12); }
+  .search-card .sc-icon { font-size: 24px; display: block; margin-bottom: 10px; }
+  .search-card .sc-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .search-card .sc-body { font-size: 14px; line-height: 1.6; color: var(--text-mid); }
+  .search-card.primary { background: var(--navy); border-color: var(--navy); border-top-color: var(--gold); }
+  .search-card.primary .sc-title { color: var(--gold-light); }
+  .search-card.primary .sc-body { color: var(--cream-dark); }
+  .search-areas-label { font-family: 'Josefin Sans', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--navy); margin-bottom: 14px; }
+  .search-areas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .area-chip { text-decoration: none; padding: 11px 20px; border: 1px solid var(--gold); color: var(--navy); background: transparent;
+    font-size: 15px; font-weight: 500; transition: background .2s, color .2s; }
+  .area-chip:hover { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+  .search-note { margin-top: 26px; font-size: 13px; color: var(--text-light); }
+  .search-btn { margin-left: 10px; }
+  @media (max-width: 860px) { .search-quick { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .search-quick { grid-template-columns: 1fr; } .area-chip { padding: 10px 14px; font-size: 14px; } }
+
 </style>
 </head>
 <body>
 
 <!-- ══ LANGUAGE SWITCHER ══ -->
 <div class="lang-switcher">
+  <a id="search-btn" href="#search" class="lang-btn search-btn" onclick="goSearch(event)">Search Homes</a>
   <a id="lang-btn" href="#" class="lang-btn" onclick="toggleLang(event)">中文</a>
 </div>
 
@@ -936,6 +961,50 @@
 <div class="intro-strip">
   <p>Best Price &nbsp;·&nbsp; Least Stress &nbsp;·&nbsp; Shortest Time</p>
 </div>
+
+<!-- ═══════════════════════════════════ HOME SEARCH ══ -->
+<section class="search" id="search">
+  <div class="container">
+    <p class="section-label reveal">Buying a Home</p>
+    <h2 class="section-title reveal reveal-delay-1">Find Your Next <em>Home</em></h2>
+    <p class="section-body reveal reveal-delay-2">Search every MLS® listing across the GTA, save your favourites, and get an instant alert when a new home matches what you want.</p>
+    <div class="search-quick">
+      <a class="search-card reveal reveal-delay-1 primary" href="https://www.peterluo.com/index.php?advanced=1&display=&custombox=&types%5B%5D=1&beds=0&baths=0&min=0&max=100000000#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🔎</span>
+        <div class="sc-title">Full Search</div>
+        <p class="sc-body">Price, beds, baths, type — and save your search for instant alerts</p>
+      </a>
+      <a class="search-card reveal reveal-delay-2" href="https://www.peterluo.com/index.php?advanced=1&display=&custombox=&types%5B%5D=1&beds=0&baths=0&min=0&max=100000000&rtype=map#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🗺️</span>
+        <div class="sc-title">Map Search</div>
+        <p class="sc-body">Browse homes on the map, street by street</p>
+      </a>
+      <a class="search-card reveal reveal-delay-3" href="https://www.peterluo.com/index.php?quick=1&types%5B%5D=1&rtype=grid&sortby=listings.listingdate+DESC#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🆕</span>
+        <div class="sc-title">Just Listed</div>
+        <p class="sc-body">The newest listings first</p>
+      </a>
+      <a class="search-card reveal reveal-delay-3" href="https://www.peterluo.com/?quick=1&types%5B%5D=1&options%5B%5D=openhouses&rtype=grid&sortby=listings.visits+DESC#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🏡</span>
+        <div class="sc-title">Open Houses</div>
+        <p class="sc-body">Upcoming open houses near you</p>
+      </a>
+    </div>
+    <p class="search-areas-label reveal">Search by city</p>
+    <div class="search-areas reveal reveal-delay-1">
+      <a class="area-chip" href="https://www.peterluo.com/areas/richmond+hill/on" target="_blank" rel="noopener">Richmond Hill</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/markham/on" target="_blank" rel="noopener">Markham</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/vaughan/on" target="_blank" rel="noopener">Vaughan</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/aurora/on" target="_blank" rel="noopener">Aurora</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/newmarket/on" target="_blank" rel="noopener">Newmarket</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/king/on" target="_blank" rel="noopener">King</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/whitchurch-stouffville/on" target="_blank" rel="noopener">Whitchurch-Stouffville</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/east+gwillimbury/on" target="_blank" rel="noopener">East Gwillimbury</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/toronto/on" target="_blank" rel="noopener">Toronto</a>
+    </div>
+    <p class="search-note">Opens my home-search site, peterluo.com, in a new tab.</p>
+  </div>
+</section>
 
 <!-- ═══════════════════════════════════ ABOUT ══ -->
 <section class="about">
@@ -1214,6 +1283,50 @@
 <div class="intro-strip">
   <p>最佳价格 &nbsp;·&nbsp; 最少压力 &nbsp;·&nbsp; 最短时间</p>
 </div>
+
+<!-- ═══════════════════════════════════ HOME SEARCH ══ -->
+<section class="search" id="search-zh">
+  <div class="container">
+    <p class="section-label reveal">购房</p>
+    <h2 class="section-title reveal reveal-delay-1">寻找您的<em>下一个家</em></h2>
+    <p class="section-body reveal reveal-delay-2">搜索大多伦多地区所有MLS®房源，收藏心仪房屋，新房源符合您的条件时即时提醒。</p>
+    <div class="search-quick">
+      <a class="search-card reveal reveal-delay-1 primary" href="https://www.peterluo.com/index.php?advanced=1&display=&custombox=&types%5B%5D=1&beds=0&baths=0&min=0&max=100000000#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🔎</span>
+        <div class="sc-title">完整搜索</div>
+        <p class="sc-body">价格、卧室、卫浴、房型 —— 保存搜索，新房源即时提醒</p>
+      </a>
+      <a class="search-card reveal reveal-delay-2" href="https://www.peterluo.com/index.php?advanced=1&display=&custombox=&types%5B%5D=1&beds=0&baths=0&min=0&max=100000000&rtype=map#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🗺️</span>
+        <div class="sc-title">地图搜索</div>
+        <p class="sc-body">在地图上逐街浏览房源</p>
+      </a>
+      <a class="search-card reveal reveal-delay-3" href="https://www.peterluo.com/index.php?quick=1&types%5B%5D=1&rtype=grid&sortby=listings.listingdate+DESC#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🆕</span>
+        <div class="sc-title">最新上市</div>
+        <p class="sc-body">按上市时间排序，最新在前</p>
+      </a>
+      <a class="search-card reveal reveal-delay-3" href="https://www.peterluo.com/?quick=1&types%5B%5D=1&options%5B%5D=openhouses&rtype=grid&sortby=listings.visits+DESC#rslt" target="_blank" rel="noopener">
+        <span class="sc-icon">🏡</span>
+        <div class="sc-title">开放日</div>
+        <p class="sc-body">即将举行的开放参观</p>
+      </a>
+    </div>
+    <p class="search-areas-label reveal">按城市搜索</p>
+    <div class="search-areas reveal reveal-delay-1">
+      <a class="area-chip" href="https://www.peterluo.com/areas/richmond+hill/on" target="_blank" rel="noopener">列治文山</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/markham/on" target="_blank" rel="noopener">万锦</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/vaughan/on" target="_blank" rel="noopener">旺市</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/aurora/on" target="_blank" rel="noopener">奥罗拉</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/newmarket/on" target="_blank" rel="noopener">纽马克特</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/king/on" target="_blank" rel="noopener">金镇</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/whitchurch-stouffville/on" target="_blank" rel="noopener">史托夫维尔</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/east+gwillimbury/on" target="_blank" rel="noopener">东桂林堡</a>
+      <a class="area-chip" href="https://www.peterluo.com/areas/toronto/on" target="_blank" rel="noopener">多伦多</a>
+    </div>
+    <p class="search-note">将在新标签页打开我的搜房网站 peterluo.com。</p>
+  </div>
+</section>
 
 <!-- ═══════════════════════════════════ ABOUT ══ -->
 <section class="about">
@@ -1498,6 +1611,19 @@
     revealEls.forEach(el => observer.observe(el));
   }
   initReveal();
+
+// Top "Search Homes" button: jump to the search section of the language on screen, label follows the language.
+function goSearch(e) {
+  e.preventDefault();
+  var zh = document.getElementById('lang-zh').style.display !== 'none';
+  var el = document.getElementById(zh ? 'search-zh' : 'search');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+(function () {
+  var b = document.getElementById('search-btn'), zhBox = document.getElementById('lang-zh');
+  function label() { b.textContent = zhBox.style.display !== 'none' ? '搜索房源' : 'Search Homes'; }
+  label(); new MutationObserver(label).observe(zhBox, { attributes: true, attributeFilter: ['style'] });
+})();
 </script>
 </body>
 </html>
